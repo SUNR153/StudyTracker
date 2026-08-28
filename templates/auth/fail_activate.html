@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="center-container">
+    <div>
+        <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--danger-color);">✕</div>
+        <h1>Ошибка активации</h1>
+        <p>К сожалению, время активации истекло. Ссылка действительна только 15 минут с момента регистрации.</p>
+        <p style="margin-top: 1rem; color: var(--gray-600);">Пожалуйста, зарегистрируйтесь заново для получения новой ссылки активации.</p>
+        <a href="{% url 'registr' %}" style="display: inline-block; padding: 0.75rem 1.5rem; background-color: var(--primary-color); color: white; text-decoration: none; border-radius: 0.375rem; margin-top: 1.5rem;">Повторить регистрацию</a>
+    </div>
+</div>
+{% endblock %}

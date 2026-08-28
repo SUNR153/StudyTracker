@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post" class="invite-form">
+    <h1>Присоединиться к курсу</h1>
+
+    <p style="color: var(--gray-600); margin-bottom: 1.5rem;">
+        Введите код приглашения, который вы получили от преподавателя, чтобы присоединиться к курсу.
+    </p>
+
+    {% csrf_token %}
+
+    <div>
+        <label for="invite-code">Код приглашения</label>
+        <input type="text" name="invite-code" id="invite-code" placeholder="Например: ABC123XYZ" required>
+    </div>
+
+    <button type="submit">Присоединиться к курсу</button>
+
+    <p style="text-align: center; margin-top: 1rem; color: var(--gray-600);">
+        Или перейдите к <a href="{% url 'student-main-page' %}" style="color: var(--primary-color); text-decoration: none;">моим курсам</a>
+    </p>
+</form>
+{% endblock %}

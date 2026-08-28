@@ -1,0 +1,21 @@
+# Environment / secrets
+.env
+.env example
+
+# Virtual environment
+myvenv/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+
+# IDE
+.vscode/
+.idea/

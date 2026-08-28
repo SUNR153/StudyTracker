@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>Мои курсы</h1>
+    <p style="color: var(--gray-600); margin-top: 0.5rem;">
+        <a href="{% url 'invite-page' %}" style="color: var(--primary-color); text-decoration: none;">+ Присоединиться к новому курсу</a>
+    </p>
+</div>
+
+{% if posts.current or posts.rejected or posts.completed %}
+
+    {% if posts.current %}
+        <div class="course-section">
+            <h2>Текущее обучение</h2>
+            <div class="courses-container">
+                {% for g in posts.current %}
+                    <div class="group-card">
+                        {% if g.course.logo %}
+                            <img src="{{g.course.logo.url}}" alt="{{g.course.title}}">
+                        {% else %}
+                            <img src="{% static "default_logo/logo.jpg" %}" alt="{{g.course.title}}">
+                        {% endif %}
+
+                        <div class="card-info">
+                            <h3>{{g.course.title}}</h3>
+                            <p style="color: var(--primary-color); font-weight: 500;">{{g.group.title}}</p>
+                            <p style="color: var(--gray-500);">
+                                {{g.course.teacher.first_name}} {{g.course.teacher.last_name}}
+                            </p>
+                            <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--gray-400);">
+                                Статус: <span style="color: var(--success-color);">{{g.status|title}}</span>
+                            </p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    {% if posts.rejected %}
+        <div class="course-section">
+            <h2>Брошенное обучение</h2>
+            <div class="courses-container">
+                {% for g in posts.rejected %}
+                    <div class="group-card" style="opacity: 0.7;">
+                        {% if g.course.logo %}
+                            <img src="{{g.course.logo.url}}" alt="{{g.course.title}}">
+                        {% else %}
+                            <img src="{% static "default_logo/logo.jpg" %}" alt="{{g.course.title}}">
+                        {% endif %}
+
+                        <div class="card-info">
+                            <h3>{{g.course.title}}</h3>
+                            <p style="color: var(--gray-500);">{{g.group.title}}</p>
+                            <p style="color: var(--gray-500);">
+                                {{g.course.teacher.first_name}} {{g.course.teacher.last_name}}
+                            </p>
+                            <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--gray-400);">
+                                Статус: <span style="color: var(--danger-color);">{{g.status|title}}</span>
+                            </p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    {% if posts.completed %}
+        <div class="course-section">
+            <h2>Завершенное обучение</h2>
+            <div class="courses-container">
+                {% for g in posts.completed %}
+                    <div class="group-card" style="opacity: 0.85;">
+                        {% if g.course.logo %}
+                            <img src="{{g.course.logo.url}}" alt="{{g.course.title}}">
+                        {% else %}
+                            <img src="{% static "default_logo/logo.jpg" %}" alt="{{g.course.title}}">
+                        {% endif %}
+
+                        <div class="card-info">
+                            <h3>{{g.course.title}}</h3>
+                            <p style="color: var(--gray-500);">{{g.group.title}}</p>
+                            <p style="color: var(--gray-500);">
+                                {{g.course.teacher.first_name}} {{g.course.teacher.last_name}}
+                            </p>
+                            <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--gray-400);">
+                                Статус: <span style="color: var(--success-color);">{{g.status|title}}</span>
+                            </p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+{% else %}
+    <div class="empty-state">
+        <p>У вас пока нет курсов</p>
+        <p style="margin-top: 1rem;">
+            <a href="{% url 'invite-page' %}" style="color: var(--primary-color); text-decoration: none; font-weight: 500;">Присоединиться к курсу →</a>
+        </p>
+    </div>
+{% endif %}
+
+{% endblock %}

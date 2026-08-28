@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - StudyTracker{% endblock %}
+
+{% block content %}
+<div style="padding: 2rem 0;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 style="margin: 0;">Добро пожаловать, {{ user.first_name|default:user.username }}!</h1>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+        <!-- Мои курсы -->
+        <a href="{% url 'student-main-page' %}" style="text-decoration: none; color: inherit; display: block;">
+            <div style="padding: 2rem; background-color: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">📖</div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Мои курсы</h2>
+                <p style="color: var(--gray-600);">Просмотрите все ваши курсы и прогресс обучения</p>
+            </div>
+        </a>
+
+        <!-- Присоединиться к курсу -->
+        <a href="{% url 'invite-page' %}" style="text-decoration: none; color: inherit; display: block;">
+            <div style="padding: 2rem; background-color: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">➕</div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Присоединиться</h2>
+                <p style="color: var(--gray-600);">Присоединитесь к новому курсу по коду приглашения</p>
+            </div>
+        </a>
+
+        <!-- Профиль -->
+        <a href="#" style="text-decoration: none; color: inherit; display: block;">
+            <div style="padding: 2rem; background-color: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">👤</div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Профиль</h2>
+                <p style="color: var(--gray-600);">Просмотрите и отредактируйте ваши данные профиля</p>
+            </div>
+        </a>
+
+        <!-- Настройки -->
+        <a href="#" style="text-decoration: none; color: inherit; display: block;">
+            <div style="padding: 2rem; background-color: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚙️</div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Настройки</h2>
+                <p style="color: var(--gray-600);">Измените параметры вашего аккаунта и предпочтения</p>
+            </div>
+        </a>
+
+        <!-- О платформе -->
+        <a href="#" style="text-decoration: none; color: inherit; display: block;">
+            <div style="padding: 2rem; background-color: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">ℹ️</div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">О платформе</h2>
+                <p style="color: var(--gray-600);">Узнайте больше о StudyTracker и возможностях</p>
+            </div>
+        </a>
+
+        <!-- Справка -->
+        <a href="#" style="text-decoration: none; color: inherit; display: block;">
+            <div style="padding: 2rem; background-color: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; text-align: center;">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">❓</div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Справка</h2>
+                <p style="color: var(--gray-600);">Получите помощь и ответы на вопросы</p>
+            </div>
+        </a>
+    </div>
+
+    <div style="padding: 2rem; background-color: white; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);">
+        <h2 style="margin-top: 0;">Быстрая информация</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+            <div>
+                <p style="color: var(--gray-600); margin-bottom: 0.5rem;">Email</p>
+                <p style="font-weight: 600; font-size: 1.1rem;">{{ user.email }}</p>
+            </div>
+            <div>
+                <p style="color: var(--gray-600); margin-bottom: 0.5rem;">Дата присоединения</p>
+                <p style="font-weight: 600; font-size: 1.1rem;">{{ user.date_joined|date:"d.m.Y" }}</p>
+            </div>
+            <div>
+                <p style="color: var(--gray-600); margin-bottom: 0.5rem;">Статус аккаунта</p>
+                <p style="font-weight: 600; font-size: 1.1rem; color: var(--success-color);">✓ Активен</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    a div:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15) !important;
+    }
+</style>
+{% endblock %}
